@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffedf4">
@@ -85,6 +85,206 @@ body{background:#fff4f8;padding-bottom:100px}
 @media(max-width:950px){.shelf-track .product{flex-basis:225px;width:225px}.shelf-track .product-img{height:205px}}
 @media(max-width:600px){#products{gap:22px}.shelf-section{padding:13px 11px 5px;border-radius:19px}.shelf-heading{margin-bottom:11px}.shelf-heading h3{font-size:17px}.shelf-kicker{font-size:9px}.shelf-controls{gap:5px}.shelf-controls button{width:30px;height:30px}.shelf-track{gap:10px;padding-bottom:13px}.shelf-track .product{flex-basis:70vw;width:70vw;max-width:255px}.shelf-track .product-img{height:195px}.shelf-plank{margin:0 -11px;height:9px}.product-modal{padding:10px}.product-modal-card{grid-template-columns:1fr;gap:12px;padding:16px;border-radius:21px;max-height:92vh}.detail-photo{min-height:220px;max-height:220px}.detail-photo img{height:210px}.detail-copy{padding:3px}.detail-copy h3{font-size:19px;margin:4px 0}.detail-price{margin:11px 0 7px;font-size:19px}.detail-description{font-size:11px}.detail-buy{padding-top:12px}}
 .modal,.modal h3,.modal label{color:#000}.modal input,.modal textarea{color:#000;-webkit-text-fill-color:#000;background:#fff}.modal input::placeholder,.modal textarea::placeholder{color:#777;-webkit-text-fill-color:#777}
+/* ===== Dee Happiness box ===== */
+.toast{bottom:auto;top:18px;left:50%;transform:translate(-50%,-12px);text-align:center;max-width:calc(100% - 32px);z-index:80}.toast.show{transform:translate(-50%,0)}
+.box-face{position:absolute;inset:0;background:center bottom/contain no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.box-face.front{background-image:url(box-front.webp)}
+.box-face.back{background-image:url(box-back.webp);transform:rotateY(180deg)}
+
+/* offer banner in the shop */
+.gift-offer{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:22px;margin:0 0 22px;padding:16px 24px;border-radius:24px;background:linear-gradient(115deg,#ffd9e8,#fff0f6 55%,#ffe3ee);border:1px solid #f6c2d6;overflow:hidden}
+.offer-box{position:relative;height:150px;perspective:700px}
+.offer-box .spin{position:absolute;inset:0;transform-style:preserve-3d;animation:sway 5s ease-in-out infinite}
+.gift-offer h3{margin:0 0 6px;font-size:21px;color:#452a3a}
+.gift-offer p{margin:0;font-size:13px;line-height:1.85;color:#6e5664;max-width:520px}
+.offer-btn{border:0;background:#ed4c89;color:#fff;border-radius:16px;padding:15px 20px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 10px 22px #ed4c8940;transition:.2s;min-height:48px}
+.offer-btn:hover{background:#d93678;transform:translateY(-2px)}
+.gift-offer.on{background:linear-gradient(115deg,#ffe9f1,#fff7fa);border-style:dashed}
+.offer-on{font-size:12px;color:#b8205f;font-weight:700;display:block;margin-bottom:4px}
+@keyframes sway{0%,100%{transform:rotateY(-18deg)}50%{transform:rotateY(18deg)}}
+
+/* floating box above the basket bar (only after the customer chooses it) */
+.gbox{position:fixed;z-index:20;left:50%;bottom:84px;width:172px;margin-left:-86px;display:none}
+body.gift-on .gbox{display:block;animation:gboxIn .7s cubic-bezier(.3,1.4,.5,1)}
+body.gift-on{padding-bottom:290px}
+.gbox-hit{position:absolute;inset:0;z-index:9;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gbox-hit:focus-visible{outline:3px solid #ed4c89;outline-offset:4px;border-radius:24px}
+
+.gbox-count{position:absolute;top:20px;right:4px;z-index:3;min-width:30px;height:30px;padding:0 7px;border-radius:15px;background:#fff;color:#d12d70;border:2px solid #ed4c89;font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 10px #c3316b33;pointer-events:none}
+.gbox-off{position:absolute;top:20px;left:2px;z-index:3;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#a33462;font-size:17px;box-shadow:0 3px 10px #40233325}
+.gbox-tip{position:absolute;top:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#35222e;color:#fff;font-size:11px;font-weight:600;padding:6px 11px;border-radius:20px;pointer-events:none;animation:tip 3s ease-in-out infinite}
+
+
+@keyframes gboxSpin{0%{transform:rotateY(-16deg)}38%{transform:rotateY(16deg)}50%{transform:rotateY(180deg)}62%{transform:rotateY(164deg)}88%{transform:rotateY(196deg)}100%{transform:rotateY(344deg)}}
+@keyframes gboxIn{from{opacity:0;transform:translateY(-120px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes gulp{0%,100%{transform:scale(1,1)}30%{transform:scale(1.08,.9) translateY(6px)}60%{transform:scale(.96,1.05) translateY(-6px)}}
+@keyframes tip{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+.fly{position:fixed;z-index:19;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 10px #8a2d5533)}
+@media(max-width:600px){.gift-offer{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px}.offer-box{height:110px}.gift-offer h3{font-size:17px}.gift-offer p{font-size:11px}.offer-btn{grid-column:1/-1;width:100%}.gbox{width:132px;margin-left:-66px;bottom:70px}body.gift-on{padding-bottom:240px}.gbox-count{top:14px;min-width:26px;height:26px;font-size:12px}.gbox-off{top:14px;width:28px;height:28px}}
+
+/* ===== the separate gift page ===== */
+.gp{display:none;min-height:100vh;background:linear-gradient(180deg,#ffe3ee 0,#fff4f8 340px);color:#35222e}
+body.on-page>*:not(.gp):not(.toast):not(script){display:none!important}
+body.on-page{padding-bottom:0}
+body.on-page .gp{display:flex;flex-direction:column}
+.gp-head{position:sticky;top:0;z-index:30;background:#fff8fbf2;backdrop-filter:blur(8px);border-bottom:1px solid #f6d7e3}
+.gp-bar{max-width:1100px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+.gp-back{border:1px solid #f1c7d8;background:#fff;color:#a33462;border-radius:14px;padding:0 14px;min-height:44px;font-weight:600;font-size:13px}
+.gp-bar h1{flex:1;margin:0;font-size:20px;letter-spacing:-.3px}
+.gp-logo{width:44px;height:44px;border-radius:13px;object-fit:cover}
+.gp-steps{max-width:1100px;margin:auto;padding:0 22px 12px;display:flex;gap:6px;list-style:none}
+.gp-steps li{flex:1;min-width:0;text-align:center;font-size:11px;color:#a3768b}
+.gp-steps li:before{content:'';display:block;height:5px;border-radius:5px;background:#f6d3e1;margin-bottom:6px;transition:.3s}
+.gp-steps li.done:before,.gp-steps li.now:before{background:#ed4c89}
+.gp-steps li.now{color:#c2306d;font-weight:700}
+.gp-main{position:relative;flex:1;width:100%;max-width:1100px;margin:auto;padding:24px 22px 30px}
+.gp-foot{position:sticky;bottom:0;z-index:30;background:#fffffff2;backdrop-filter:blur(8px);border-top:1px solid #f6d7e3}
+.gp-foot-in{max-width:1100px;margin:auto;padding:12px 22px;display:flex;gap:10px;align-items:center}
+.gp-total{font-size:12px;color:#806c79;white-space:nowrap}.gp-total b{display:block;font-size:17px;color:#c2306d;direction:ltr;text-align:right}
+.gp-foot button,.gp-foot a{min-height:50px;border-radius:15px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 18px}
+.jr-next{flex:1;border:0;background:#ed4c89;color:#fff;box-shadow:0 8px 18px #ed4c8933}.jr-next:hover{background:#d93678}
+.jr-back{border:1px solid #f1c7d8;background:#fff;color:#a33462}
+.jr-wa{flex:1;background:#25b766;color:#fff;box-shadow:0 8px 18px #25b76633}.jr-wa:hover{background:#199d53}
+.gp-sub{margin:0 0 16px;font-size:14px;line-height:1.85;color:#6e5664}.gp-sub b{color:#35222e}
+.gp-h{font-size:22px;margin:0 0 4px;color:#452a3a}
+.narrow{max-width:640px;margin:0 auto}
+
+/* step 1: products on display above the box */
+.to-gift{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px dashed #eaa8c2;border-radius:16px;padding:12px 16px;margin-bottom:18px;font-size:13px}
+.to-gift button{border:0;background:#ffe0eb;color:#b8205f;font-weight:700;border-radius:12px;padding:10px 14px;min-height:42px}
+.pick-pills{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 12px}
+.pick-pills button{border:1px solid #f1ccdb;background:#fff9fc;color:#9c5273;border-radius:50px;padding:9px 14px;font-size:12px;font-weight:600;min-height:40px}
+.pick-pills button.on{background:#ee4b8a;border-color:#ee4b8a;color:#fff}
+.pick-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:thin;scrollbar-color:#e895b4 #fdebf2}
+.pick{position:relative;flex:0 0 168px;scroll-snap-align:start;background:#fff;border:1px solid #f3d3df;border-radius:20px;padding:10px 10px 12px;display:flex;flex-direction:column;box-shadow:0 10px 24px #9e4b6d12;transition:transform .25s,box-shadow .25s}
+.pick:hover{transform:translateY(-6px);box-shadow:0 18px 30px #9e4b6d22}
+.pick-img{height:130px;border-radius:15px;background:radial-gradient(ellipse at 50% 80%,#ffd6e6,#fff3f8 70%);display:grid;place-items:center}
+.pick-img img{width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply}
+.pick b{font-size:12px;line-height:1.5;margin:9px 0 2px;min-height:36px}
+.pick .pp{font-size:13px;font-weight:800;color:#ce3776;direction:ltr;text-align:right}
+.pick .pp del{font-size:10px;color:#a28c98;font-weight:500;margin-left:4px}
+.pick-add{margin-top:9px;border:0;background:#ed4c89;color:#fff;border-radius:12px;min-height:40px;font-size:12px;font-weight:700}
+.pick-add:hover{background:#d93678}
+.pick-n{position:absolute;top:16px;left:16px;min-width:24px;height:24px;border-radius:12px;background:#35222e;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:10px}
+
+
+.bb.sway 
+.bb.flip 
+
+
+.bb-count{position:absolute;top:8px;right:0;z-index:3;background:#fff;color:#c2306d;border:2px solid #ed4c89;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:800;box-shadow:0 6px 14px #c3316b22}
+.drop{position:absolute;z-index:1;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 12px #8a2d5540)}
+.spark{position:absolute;z-index:3;color:#ed4c89;font-size:20px;pointer-events:none;animation:spark .9s ease-out forwards}
+@keyframes spark{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x),-80px) scale(1.3)}}
+.items{display:flex;flex-direction:column;gap:9px}
+.items h3{margin:0 0 4px;font-size:16px}
+.item{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #f3d6e1;border-radius:15px;padding:9px;animation:dropIn .45s cubic-bezier(.3,1.3,.5,1) both}
+.item img{width:52px;height:52px;object-fit:contain;border-radius:11px;background:#fff4f8}
+.item-t{flex:1;min-width:0}.item-t b{display:block;font-size:12px;line-height:1.5}.item-t small{font-size:10px;color:#8a7582}
+.item-q{display:flex;align-items:center;gap:6px}
+.item-q button{width:34px;height:34px;border:1px solid #f0c9d9;border-radius:10px;background:#fff;color:#bc3c73;font-size:15px}
+.item-q span{min-width:16px;text-align:center;font-weight:700;font-size:13px}
+.box-total{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding:13px 15px;border-radius:14px;background:#ffe6f0;font-weight:800}
+.box-total span:last-child{color:#c2306d;direction:ltr}
+.empty{text-align:center;padding:26px 14px;color:#806c79;font-size:13px;line-height:1.9;background:#fff;border:1px dashed #eaa8c2;border-radius:16px}
+@keyframes dropIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+
+/* steps 2-5 */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chips button{border:1px solid #f1c7d8;background:#fff;color:#9c3f68;border-radius:30px;padding:9px 13px;font-size:12px;min-height:40px}
+.chips button:hover{background:#ffe6f0}
+.gp label{display:block;font-size:13px;font-weight:600;color:#000;margin:16px 0 7px}
+.gp input,.gp textarea{width:100%;padding:13px;border:1px solid #efcbd9;border-radius:12px;font:inherit;font-size:16px;color:#000;-webkit-text-fill-color:#000;background:#fff}
+.gp input::placeholder,.gp textarea::placeholder{color:#8a7f85;-webkit-text-fill-color:#8a7f85}
+.gp input:focus,.gp textarea:focus{outline:2px solid #f4a3c3;border-color:#ed4c89}
+.gp textarea{min-height:100px;resize:vertical;line-height:1.7}
+.gp .bad{border-color:#e0245e;background:#fff5f8}
+.count{text-align:left;font-size:11px;color:#a3768b;margin-top:4px}
+.msg-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.card-prev{position:relative;margin-top:22px;padding:34px 26px 24px;border-radius:22px;background:radial-gradient(ellipse at 50% 0,#fff 0,#ffeef5 70%);border:2px solid #f6b9d0;text-align:center;box-shadow:inset 0 0 0 6px #fff,0 14px 30px #c3316b18}
+.card-prev:before{content:'🎀';position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:32px}
+.card-prev .to{font-size:12px;color:#b2577b;margin-bottom:10px}
+.card-prev .msg{font-size:18px;line-height:1.9;color:#8c1f4e;white-space:pre-wrap;overflow-wrap:anywhere;min-height:34px}
+.card-prev .msg.ph{color:#c79aae}
+.card-prev .from{margin-top:14px;font-size:13px;color:#b2577b}
+.anon{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:15px;border:2px solid #f3cddc;border-radius:16px;background:#fff;cursor:pointer;transition:.2s}
+.anon.on{border-color:#ed4c89;background:#fff0f6}
+.sw{flex:none;width:48px;height:28px;border-radius:20px;background:#e7c6d4;position:relative;transition:.2s;margin-top:2px}
+.sw:after{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 5px #0002}
+.anon.on .sw{background:#ed4c89}.anon.on .sw:after{right:23px}
+.anon b{display:block;font-size:14px;color:#000}.anon small{display:block;font-size:12px;color:#806c79;line-height:1.7;margin-top:3px}
+.note{font-size:12px;color:#806c79;line-height:1.8;background:#fff;border-radius:12px;padding:11px 13px;margin-top:12px;border:1px solid #f6dbe6}
+.sum-sec{background:#fff;border:1px solid #f3d6e1;border-radius:16px;padding:15px;margin-bottom:12px}
+.sum-sec h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 9px;font-size:14px}
+.sum-sec h4 button{border:0;background:none;color:#c2306d;font-size:12px;font-weight:600;padding:8px}
+.sum-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;color:#4d3a46}
+.sum-row span:last-child{direction:ltr;white-space:nowrap}
+.sum-sec p{margin:0;font-size:13px;line-height:1.8;color:#4d3a46;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#ffe0eb;color:#b8205f;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700;margin-top:6px}
+.done-v{text-align:center}
+.done-v h2{font-size:24px;margin:8px 0 6px}.done-v p{font-size:14px;color:#6e5664;line-height:1.9;margin:0}
+
+@media(max-width:800px){.stage,.msg-wrap{grid-template-columns:1fr;gap:16px}}
+@media(max-width:600px){.gp-bar{padding:10px 14px;gap:10px}.gp-bar h1{font-size:16px}.gp-logo{display:none}.gp-steps{padding:0 14px 10px}.gp-steps li{font-size:9px}.gp-main{padding:18px 14px 24px}.gp-foot-in{padding:10px 14px}.gp-h{font-size:19px}.pick{flex-basis:146px}.pick-img{height:110px}.gp-total b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.gbox .spin,.offer-box .spin,.bb.sway }
+
+/* open box: back layer, products inside, front wall on top */
+.ob{position:relative;width:100%;aspect-ratio:1042/1174;perspective:1200px}
+.ob-3d{position:absolute;inset:0;transform-style:preserve-3d;animation:obSway 6s ease-in-out infinite}
+.ob-l,.ob-p{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.ob-front{clip-path:polygon(-10.17% 20.1%,1.54% 20.36%,13.82% 21.81%,79.56% 25.72%,90.31% 12.44%,101.15% 12.44%,101.15% 101.36%,-10.17% 101.36%);z-index:3}
+.ob-base{z-index:1}
+.ob-inside{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ob-inside img,.ob-fall{position:absolute;width:22%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
+.ob-inside img{transition:transform .5s,opacity .5s}
+.ob-fall{z-index:2}
+.ob-p{display:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ob-p.inner{clip-path:polygon(13.82% 21.81%,27.83% 9.03%,90.4% 12.61%,79.56% 25.72%);z-index:1}
+.ob-p.body{clip-path:polygon(6.91% 33.39%,77.16% 37.99%,90.79% 35.09%,90.79% 100.51%,6.91% 100.51%);z-index:3}
+.ob-p.fflap{clip-path:polygon(1.54% 20.36%,13.82% 21.81%,79.56% 25.72%,77.16% 38.16%,6.91% 33.56%);z-index:4;transform-origin:45% 23%}
+.ob-p.left{clip-path:polygon(1.54% 20.95%,15.55% 8.35%,19.77% 15.33%,14.01% 22.15%);z-index:5;transform-origin:17% 18%}
+.ob-p.right{clip-path:polygon(79.56% 25.72%,90.4% 12.44%,96.35% 24.53%,90.79% 35.26%,76.97% 38.16%);z-index:5;transform-origin:85% 19%}
+.ob-p.back{clip-path:polygon(23.8% 0.17%,94.05% 4.26%,90.4% 12.78%,27.83% 9.03%);z-index:5;transform-origin:59% 11%}
+.ob-closed{position:absolute;left:7.1%;width:83.3%;bottom:0;height:93.6%;opacity:0;z-index:6;perspective:1200px;pointer-events:none}
+.ob-closed .spin{position:absolute;inset:0;transform-style:preserve-3d}
+.ob-glint{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;-webkit-mask:url(box-front.webp) center bottom/contain no-repeat;mask:url(box-front.webp) center bottom/contain no-repeat;background:linear-gradient(105deg,transparent 35%,#ffffffcc 48%,transparent 62%) -150% 0/250% 100% no-repeat}
+.ob.closing .ob-3d{animation:none;transform:rotateY(-8deg);transition:transform .4s}
+.ob.closing .ob-base,.ob.closing .ob-front{display:none}
+.ob.closing .ob-p{display:block}
+.ob.closing .ob-inside img{transform:translateY(22%);opacity:.0;transition:transform .55s ease-in,opacity .45s .1s}
+.ob.closing .left{animation:fL .5s cubic-bezier(.5,0,.6,1) forwards}
+.ob.closing .right{animation:fR .5s .05s cubic-bezier(.5,0,.6,1) forwards}
+.ob.closing .back{animation:fB .55s .18s cubic-bezier(.5,0,.6,1) forwards}
+.ob.closing .fflap{animation:fF .5s .3s cubic-bezier(.5,0,.6,1) forwards}
+.ob.closing .inner,.ob.closing .body{animation:fade .3s .62s forwards}
+.ob.closing .ob-closed{animation:shut .6s .58s cubic-bezier(.3,1.5,.5,1) forwards}
+.ob.closing .ob-glint{animation:glint .9s 1.15s ease-in-out forwards}
+.ob.closing .ob-closed .spin{animation:turn 1.3s 1.7s cubic-bezier(.5,0,.3,1) forwards}
+.ob.shut .ob-3d{animation:none}
+.ob.shut .ob-base,.ob.shut .ob-front,.ob.shut .ob-inside{display:none}
+.ob.shut .ob-closed{opacity:1}
+@keyframes obSway{0%,100%{transform:rotateY(-10deg)}50%{transform:rotateY(10deg)}}
+@keyframes fL{to{transform:rotateY(88deg);opacity:0}}
+@keyframes fR{to{transform:rotateY(-88deg);opacity:0}}
+@keyframes fB{to{transform:rotateX(-88deg);opacity:0}}
+@keyframes fF{to{transform:rotateX(-86deg);opacity:0}}
+@keyframes fade{to{opacity:0}}
+@keyframes shut{0%{opacity:0;transform:translateY(-7%) scale(1.04,.94)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes glint{0%{opacity:1;background-position:-150% 0}100%{opacity:1;background-position:250% 0}}
+@keyframes turn{to{transform:rotateY(360deg)}}
+.bb-wrap{position:relative;background:radial-gradient(circle at 50% 55%,#fff 0,#ffe6f0 40%,transparent 66%);padding:10px 0 4px}
+.bb{position:relative;width:min(340px,82%);margin:0 auto}
+.bb-count{z-index:8}
+.done-v .bb{width:min(300px,76%)}
+@media(max-width:600px){.bb{width:min(280px,78%)}}
+@media(prefers-reduced-motion:reduce){.ob-3d,.offer-box .spin{animation:none!important}}
+.ob.gulp{animation:gulp .5s ease-out}
+.ob.shut .ob-closed .spin{transition:transform 1s cubic-bezier(.3,.8,.3,1)}.ob.shut.showback .ob-closed .spin{transform:rotateY(180deg)}.ob.shut{cursor:pointer}
+.gbox-tip{z-index:10}
+
+.drawer-gift{width:100%;margin-bottom:9px;padding:13px;border:2px dashed #f0a7c4;background:#fff0f6;color:#b8205f;border-radius:13px;font-weight:700;font-size:13px;min-height:48px}.drawer-gift:hover{background:#ffe3ee}
 </style>
 </head>
 <body>
@@ -102,8 +302,10 @@ body{background:#fff4f8;padding-bottom:100px}
 <footer class="footer"><div class="wrap footin"><strong class="footer-brand"><img src="dee-cosmetic-logo.jpg" alt=""><span>Dee Cosmetic</span></strong><span>مساحتك الخاصة للتجربة والجمال ♡</span><span>© <span id="year"></span> Dee Cosmetic</span></div></footer>
 <button class="bottom-cart" onclick="openCart()"><span class="basket-icon">🛍️</span><span class="bottom-cart-label">سلّتي</span><span class="bottom-cart-meta"><b id="bottom-count">0</b> قطع · <b id="bottom-total">0.00 ر.ع</b></span><span class="bottom-cart-arrow">←</span></button>
 <div class="toast" id="toast"></div>
-<div class="product-modal" id="product-modal" onclick="if(event.target===this)closeProductModal()"><section class="product-modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="product-modal-close" onclick="closeProductModal()" aria-label="إغلاق">×</button><div class="detail-photo"><img id="detail-image" src="" alt=""></div><div class="detail-copy"><span class="detail-category" id="detail-category"></span><h3 id="detail-title"></h3><p class="detail-sub" id="detail-sub"></p><div class="detail-price" id="detail-price"></div><div class="detail-description" id="detail-description"></div><div class="detail-options" id="detail-options"></div><p class="detail-meta" id="detail-stock"></p><p class="detail-meta" id="detail-reviews"></p><div class="detail-buy"><div class="detail-qty"><span>الكمية</span><button onclick="changeDetailQty(-1)">−</button><b id="detail-qty">1</b><button onclick="changeDetailQty(1)">＋</button></div><button class="detail-add" onclick="addDetailsToCart()">أضيفي إلى السلّة ♡</button></div></div></section></div><div class="drawer-back" id="drawer-back" onclick="backdropClose(event)"><aside class="drawer"><div class="drawer-head"><h3>سلّتك 🛍️</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-items" id="cart-items"></div><div class="cart-foot"><div class="sum"><span>المجموع</span><span id="total">0.00 ر.ع</span></div><button class="checkout" id="checkout" onclick="showCheckout()">أكملي الطلب عبر واتساب ↗</button></div></aside></div>
-<div class="shade" id="shade"><div class="modal"><h3>باقي خطوة ونجهّز طلبك 💖</h3><p>اكتبي بيانات التوصيل، وبنفتح واتساب برسالة مرتّبة لتأكيد الطلب.</p><label for="customer-name">اسمك</label><input id="customer-name" placeholder="الاسم الكامل"/><label for="customer-phone">رقم جوالك</label><input id="customer-phone" type="tel" placeholder="9xxxxxxx"/><label for="customer-address">المدينة والعنوان</label><textarea id="customer-address" placeholder="المدينة، الحي، وأقرب علامة"></textarea><div class="modal-actions"><button class="checkout" id="send-btn" onclick="sendWhatsApp()">إرسال الطلب عبر واتساب</button><a class="checkout" id="wa-link" href="#" target="_blank" rel="noopener" onclick="setTimeout(hideCheckout,300)" style="display:none;text-decoration:none;justify-content:center;align-items:center;flex:1">افتحي واتساب لتأكيد الطلب ↗</a><button class="cancel" onclick="hideCheckout()">رجوع</button></div></div></div>
+<div class="product-modal" id="product-modal" onclick="if(event.target===this)closeProductModal()"><section class="product-modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="product-modal-close" onclick="closeProductModal()" aria-label="إغلاق">×</button><div class="detail-photo"><img id="detail-image" src="" alt=""></div><div class="detail-copy"><span class="detail-category" id="detail-category"></span><h3 id="detail-title"></h3><p class="detail-sub" id="detail-sub"></p><div class="detail-price" id="detail-price"></div><div class="detail-description" id="detail-description"></div><div class="detail-options" id="detail-options"></div><p class="detail-meta" id="detail-stock"></p><p class="detail-meta" id="detail-reviews"></p><div class="detail-buy"><div class="detail-qty"><span>الكمية</span><button onclick="changeDetailQty(-1)">−</button><b id="detail-qty">1</b><button onclick="changeDetailQty(1)">＋</button></div><button class="detail-add" onclick="addDetailsToCart()">أضيفي إلى السلّة ♡</button></div></div></section></div><div class="drawer-back" id="drawer-back" onclick="backdropClose(event)"><aside class="drawer"><div class="drawer-head"><h3>سلّتك 🛍️</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-items" id="cart-items"></div><div class="cart-foot"><div class="sum"><span>المجموع</span><span id="total">0.00 ر.ع</span></div><button class="drawer-gift" id="drawer-gift" onclick="giftOn(true)">🎁 غلّفيها هدية في بوكس السعادة</button><button class="checkout" id="checkout" onclick="openPage()">إتمام الطلب ←</button></div></aside></div>
+<div class="gbox" id="gbox"><span class="gbox-tip">اضغطي لتجهيز بوكس السعادة 🎁</span><button class="gbox-hit" onclick="openPage()" aria-label="افتحي صفحة تجهيز بوكس السعادة"></button><span class="gbox-count" id="gbox-count">0</span><button class="gbox-off" onclick="giftOff()" aria-label="إلغاء بوكس الهدية" title="إلغاء بوكس الهدية">×</button></div>
+<section class="gp" id="gp" aria-label="صفحة تجهيز الطلب"><header class="gp-head"><div class="gp-bar"><button class="gp-back" onclick="closePage()">→ المتجر</button><h1 id="gp-title">بوكس السعادة</h1><img class="gp-logo" src="dee-cosmetic-logo.jpg" alt="Dee Cosmetic"></div><ol class="gp-steps" id="gp-steps"></ol></header><div class="gp-main" id="gp-main"></div><footer class="gp-foot"><div class="gp-foot-in" id="gp-foot"></div></footer></section>
+
 <script>
 // أدخلي رقم واتساب المتجر بمفتاح الدولة من دون + أو مسافات، مثال: 9665XXXXXXXX
 const WHATSAPP_NUMBER = '96895822809';
@@ -136,7 +338,7 @@ let cart={};try{cart=JSON.parse(localStorage.getItem('joy-cosmetic-cart-v2')||'{
 const money=n=>`${n.toFixed(2)} ر.ع`;
 let selectedCategory='all';let activeProduct=null;let detailQty=1;
 const shelfInfo={fragrance:{title:'عطور Dee',note:'رائحتك المفضّلة تبدأ من هنا ✨'},makeup:{title:'المكياج',note:'ألوان ولمسات على ذوقك'},skincare:{title:'العناية',note:'لحظات عناية ودلع'},accessories:{title:'الإكسسوارات',note:'تفاصيل تكمل إطلالتك'}};
-function renderProducts(){const categories=selectedCategory==='all'?['fragrance','makeup','skincare','accessories']:[selectedCategory];const host=document.getElementById('products');host.innerHTML=categories.map(category=>{const items=products.filter(p=>p.category===category);if(!items.length)return '';const info=shelfInfo[category];return `<section class="shelf-section"><div class="shelf-heading"><div><span class="shelf-kicker">${info.note}</span><h3>${info.title}</h3></div><div class="shelf-controls"><span>${items.length} منتجات</span><button onclick="scrollShelf(this,-1)" aria-label="تحريك الرف لليسار">←</button><button onclick="scrollShelf(this,1)" aria-label="تحريك الرف لليمين">→</button></div></div><div class="shelf-track" aria-label="منتجات ${info.title}">${items.map(p=>`<article class="product" data-category="${p.category}" role="button" tabindex="0" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${p.id})}"><div class="product-img"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="badge">${p.tag}</span><button class="heart" onclick="event.stopPropagation();favorite(this)" aria-label="أضيفي للمفضلة">♡</button><span class="view-product">التفاصيل +</span></div><div class="prod-info"><div class="prod-meta"><span>${p.categoryName}</span><span class="product-note">✦ Dee Cosmetic</span></div><div class="prod-name">${p.name}</div><div class="prod-sub">${p.sub}</div><div class="prod-bottom"><span class="price">${money(p.price)} ${p.oldPrice?`<del>${money(p.oldPrice)}</del>`:``}</span><button class="add" onclick="event.stopPropagation();addToCart(${p.id})">＋ أضيفي</button></div></div></article>`).join('')}</div><div class="shelf-plank" aria-hidden="true"></div></section>`}).join('');document.querySelectorAll('.filter-pill').forEach(b=>b.classList.toggle('active',b.dataset.filter===selectedCategory))}
+function renderProducts(){const categories=selectedCategory==='all'?['fragrance','makeup','skincare','accessories']:[selectedCategory];const host=document.getElementById('products');host.innerHTML=categories.map(category=>{const items=products.filter(p=>p.category===category);if(!items.length)return '';const info=shelfInfo[category];return `<section class="shelf-section"><div class="shelf-heading"><div><span class="shelf-kicker">${info.note}</span><h3>${info.title}</h3></div><div class="shelf-controls"><span>${items.length} منتجات</span><button onclick="scrollShelf(this,-1)" aria-label="تحريك الرف لليسار">←</button><button onclick="scrollShelf(this,1)" aria-label="تحريك الرف لليمين">→</button></div></div><div class="shelf-track" aria-label="منتجات ${info.title}">${items.map(p=>`<article class="product" data-id="${p.id}" data-category="${p.category}" role="button" tabindex="0" onclick="openProduct(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${p.id})}"><div class="product-img"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="badge">${p.tag}</span><button class="heart" onclick="event.stopPropagation();favorite(this)" aria-label="أضيفي للمفضلة">♡</button><span class="view-product">التفاصيل +</span></div><div class="prod-info"><div class="prod-meta"><span>${p.categoryName}</span><span class="product-note">✦ Dee Cosmetic</span></div><div class="prod-name">${p.name}</div><div class="prod-sub">${p.sub}</div><div class="prod-bottom"><span class="price">${money(p.price)} ${p.oldPrice?`<del>${money(p.oldPrice)}</del>`:``}</span><button class="add" onclick="event.stopPropagation();addToCart(${p.id})">＋ أضيفي</button></div></div></article>`).join('')}</div><div class="shelf-plank" aria-hidden="true"></div></section>`}).join('');document.querySelectorAll('.filter-pill').forEach(b=>b.classList.toggle('active',b.dataset.filter===selectedCategory))}
 function selectCategory(category){selectedCategory=category;renderProducts()}
 function scrollShelf(button,direction){const track=button.closest('.shelf-section').querySelector('.shelf-track');track.scrollBy({left:direction*340,behavior:'smooth'})}
 function openProduct(id){const p=products.find(item=>item.id===id);if(!p)return;activeProduct=p;detailQty=1;document.getElementById('detail-image').src=p.image;document.getElementById('detail-image').alt=p.name;document.getElementById('detail-category').textContent=p.categoryName;document.getElementById('detail-title').textContent=p.name;document.getElementById('detail-sub').textContent=p.sub;document.getElementById('detail-price').innerHTML=`${money(p.price)} ${p.oldPrice?`<del>${money(p.oldPrice)}</del>`:``}`;document.getElementById('detail-description').textContent=p.description||p.sub;document.getElementById('detail-options').innerHTML=p.options&&p.options.length?`<b>الخيارات</b><div class="option-list">${p.options.map(option=>`<span>${option}</span>`).join('')}</div>`:`<b>التنوع</b><p>الروائح والدرجات المتاحة معروضة كمنتجات مستقلة.</p>`;document.getElementById('detail-stock').textContent=p.stock==null?'التوفر النهائي يُؤكّد عند تأكيد الطلب.':`المخزون المتاح: ${p.stock}`;document.getElementById('detail-reviews').textContent=p.reviewCount?`★ ${p.rating} · ${p.reviewCount} مراجعة`:'لا توجد مراجعات مضافة لهذا المنتج بعد.';document.getElementById('detail-qty').textContent=detailQty;document.getElementById('product-modal').classList.add('open');document.body.style.overflow='hidden'}
@@ -153,6 +355,175 @@ function showCheckout(){if(!Object.keys(cart).length)return;document.getElementB
 function sendWhatsApp(){const name=document.getElementById('customer-name').value.trim(),phone=document.getElementById('customer-phone').value.trim(),address=document.getElementById('customer-address').value.trim();if(!name||!phone||!address){toast('كمّلي بياناتك عشان نجهّز الطلب 💌');return}if(WHATSAPP_NUMBER.includes('X')){toast('أضيفي رقم واتساب المتجر في إعدادات الصفحة أولاً');return}const rows=products.filter(p=>cart[p.id]),total=rows.reduce((a,p)=>a+p.price*cart[p.id],0);const lines=rows.map(p=>`• ${p.name} × ${cart[p.id]} — ${money(p.price*cart[p.id])}`).join('\n');const message=`مرحباً Dee Cosmetic! 💖\nأبغى أأكد طلبي:\n\n${lines}\n\n*المجموع: ${money(total)}*\n\nالاسم: ${name}\nرقم الجوال: ${phone}\nالعنوان: ${address}`;const link=document.getElementById('wa-link');link.href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;link.style.display='flex';document.getElementById('send-btn').style.display='none';toast('اضغطي الزر الأخضر لفتح واتساب 💚')}
 let toastTimer;function toast(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
 document.getElementById('year').textContent=new Date().getFullYear();renderProducts();renderCart();
+
+/* ===== Dee Happiness box: option, floating 3D box, separate gift page ===== */
+{
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits=s=>String(s||'').replace(/\D/g,'');
+const J={step:0,mode:'self',msg:'',sName:'',sPhone:'',sAddr:'',anon:false,rName:'',rPhone:'',rAddr:'',note:'',sent:false};
+try{Object.assign(J,JSON.parse(localStorage.getItem('dee-gift-draft-v2')||'{}'))}catch(e){}
+J.step=0;J.sent=false;
+let pickCat='all';
+const saveJ=()=>{try{localStorage.setItem('dee-gift-draft-v2',JSON.stringify(J))}catch(e){}};
+const LABELS={box:'القطع',msg:'الرسالة',me:'بياناتك',to:'المستلم',ok:'التأكيد'};
+const steps=()=>J.mode==='gift'?['box','msg','me','to','ok']:['box','me','ok'];
+const SUGGEST=['كل عام وأنتِ أجمل 💖','هدية صغيرة لقلب كبير ✨','لأنك تستاهلين كل شي حلو 🎀','شكراً لأنك موجودة في حياتي 🌸'];
+const items=()=>products.filter(p=>cart[p.id]);
+const totalOf=()=>items().reduce((a,p)=>a+p.price*cart[p.id],0);
+const countOf=()=>items().reduce((a,p)=>a+cart[p.id],0);
+const BOX_RATIO=534/676;
+const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate;
+const faces='<span class="box-face front"></span><span class="box-face back"></span>';
+const obHtml=(id,cls)=>`<div class="ob ${cls||''}" ${id?`id="${id}"`:''}><div class="ob-3d"><img class="ob-l ob-base" src="box-open.webp" alt=""><div class="ob-inside"></div><img class="ob-l ob-front" src="box-open.webp" alt=""><img class="ob-p inner" src="box-open.webp" alt=""><img class="ob-p body" src="box-open.webp" alt=""><img class="ob-p fflap" src="box-open.webp" alt=""><img class="ob-p left" src="box-open.webp" alt=""><img class="ob-p right" src="box-open.webp" alt=""><img class="ob-p back" src="box-open.webp" alt=""><div class="ob-closed"><div class="spin">${faces}</div><div class="ob-glint"></div></div></div></div>`;
+let order=[];try{order=JSON.parse(localStorage.getItem('dee-box-order')||'[]')}catch(e){}
+function syncOrder(){order=order.filter(id=>cart[id]);products.forEach(p=>{if(cart[p.id]&&!order.includes(p.id))order.push(p.id)});try{localStorage.setItem('dee-box-order',JSON.stringify(order))}catch(e){}}
+const SLOTS=[[30,13],[48,12],[18,15],[58,14],[38,9],[24,10],[52,8],[41,15]];
+const slotOf=i=>SLOTS[i%SLOTS.length];
+const cutUrl={},cutP={};
+function cutout(p){if(cutP[p.id])return cutP[p.id];return cutP[p.id]=new Promise(res=>{const im=new Image();im.onload=()=>{try{const sc=260/Math.max(im.width,im.height),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),a=d.data,w=c.width,h=c.height,seen=new Uint8Array(w*h),st=[];const wh=i=>a[i*4]>228&&a[i*4+1]>228&&a[i*4+2]>228;for(let i=0;i<w;i++)st.push(i,(h-1)*w+i);for(let j=0;j<h;j++)st.push(j*w,j*w+w-1);while(st.length){const i=st.pop();if(seen[i]||!wh(i))continue;seen[i]=1;a[i*4+3]=0;const xx=i%w;if(xx>0)st.push(i-1);if(xx<w-1)st.push(i+1);if(i>=w)st.push(i-w);if(i<w*(h-1))st.push(i+w)}x.putImageData(d,0,0);cutUrl[p.id]=c.toDataURL('image/png')}catch(e){}res(cutUrl[p.id]||p.image)};im.onerror=()=>res(p.image);im.src=p.image})}
+const imgOf=p=>cutUrl[p.id]||p.image;
+function renderInside(){syncOrder();const list=order.map((id,i)=>({p:products.find(x=>x.id===id),i})).filter(o=>o.p).slice(-8);
+  document.querySelectorAll('.ob-inside').forEach(el=>{el.innerHTML=list.map(({p,i})=>{const [l,t]=slotOf(i);return `<img src="${esc(imgOf(p))}" data-pid="${p.id}" alt="" style="left:${l}%;top:${t}%">`}).join('')});
+  list.forEach(({p})=>{if(!cutUrl[p.id])cutout(p).then(u=>document.querySelectorAll(`.ob-inside img[data-pid="${p.id}"]`).forEach(m=>m.src=u))});}
+function dropInto(ob,r,p,onEnd){
+  const layer=ob.querySelector('.ob-3d'),L=layer.getBoundingClientRect(),W=L.width,H=L.height;
+  syncOrder();let idx=order.indexOf(p.id);if(idx<0)idx=order.length;const [sl,st]=slotOf(idx);
+  const size=W*.22,s0=Math.max(30,Math.min(r.width,r.height,150)),k=size/s0;
+  const img=document.createElement('img');img.className='ob-fall';img.src=imgOf(p);
+  const x0=r.left-L.left+(r.width-s0)/2,y0=r.top-L.top+(r.height-s0)/2;
+  Object.assign(img.style,{left:x0+'px',top:y0+'px',width:s0+'px',transformOrigin:'0 0'});
+  layer.appendChild(img);
+  const tx=sl/100*W,ty=st/100*H;
+  const a=img.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${tx-x0}px,${-.26*H-y0}px) scale(${k}) rotate(-8deg)`,offset:.58},{transform:`translate(${tx-x0}px,${ty-y0+H*.05}px) scale(${k}) rotate(3deg)`,offset:.88},{transform:`translate(${tx-x0}px,${ty-y0}px) scale(${k})`}],{duration:1100,easing:'cubic-bezier(.4,0,.3,1)'});
+  a.onfinish=()=>{img.remove();onEnd&&onEnd()};
+}
+
+/* ---------- option banner + floating box ---------- */
+const shopHead=document.querySelector('#shop .section-head');
+const offer=document.createElement('div');offer.className='gift-offer';offer.id='gift-offer';shopHead.after(offer);
+function renderOffer(){
+  const on=J.mode==='gift';offer.classList.toggle('on',on);
+  offer.innerHTML=`<div class="offer-box"><div class="spin">${faces}</div></div><div>${on?'<span class="offer-on">✓ بوكس الهدية مفعّل</span><h3>بوكسك فوق السلّة ينتظر قطعك</h3><p>كل قطعة تضيفينها تطير لداخل البوكس. لما تخلصين افتحي صفحة التجهيز واكتبي رسالتك.</p>':'<h3>تبغين تهدين أحد؟ 🎁</h3><p>خلّي قطعك تنحط في <b>بوكس السعادة</b>، واكتبي رسالة على بطاقة لمن تحبين، وتقدرين تخفين اسمك عن المستلم.</p>'}</div><button class="offer-btn" onclick="${on?'openPage()':'giftOn(true)'}">${on?'افتحي صفحة التجهيز ←':'أبغى بوكس هدية 🎁'}</button>`;
+}
+function syncGift(){document.body.classList.toggle('gift-on',J.mode==='gift');renderOffer();const dg=document.getElementById('drawer-gift');if(dg)dg.style.display=J.mode==='gift'?'none':''}
+window.giftOn=open=>{J.mode='gift';saveJ();syncGift();closeCart();if(open)openPage();else toast('بوكس السعادة صار فوق سلّتك 🎁')};
+window.giftOff=()=>{J.mode='self';saveJ();syncGift();toast('ألغينا بوكس الهدية، وقطعك باقية في السلّة')};
+function updBox(){document.getElementById('gbox-count').textContent=countOf()}
+
+function flyToFloating(id){
+  const box=document.getElementById('gbox'),p=products.find(x=>x.id===id);if(!p)return;
+  if(reduced())return;
+  let src=document.querySelector(`.product[data-id="${id}"] .product-img img`);
+  if(document.getElementById('product-modal').classList.contains('open'))src=document.getElementById('detail-image');
+  const r=src&&src.getBoundingClientRect().width?src.getBoundingClientRect():{left:innerWidth/2-50,top:innerHeight/3,width:100,height:100};
+  const ob=document.getElementById('gob');dropInto(ob,r,p,()=>{gulp(ob);renderInside()});
+}
+function gulp(el){el.classList.remove('gulp');void el.offsetWidth;el.classList.add('gulp')}
+const baseAdd=addQuantityToCart;
+let holdInside=false;
+addQuantityToCart=function(id,q){const flying=J.mode==='gift'&&!document.body.classList.contains('on-page');const fresh=flying&&!reduced()&&!cart[id];if(flying)flyToFloating(id);if(fresh)holdInside=true;baseAdd(id,q);if(fresh)setTimeout(()=>{holdInside=false;renderInside()},1150)};
+const baseRender=renderCart;
+renderCart=function(){baseRender();updBox();if(!holdInside)renderInside();if(document.body.classList.contains('on-page')&&steps()[J.step]==='box'&&!J.sent)renderBoxSide()};
+
+/* ---------- page routing (#gift-box) ---------- */
+window.openPage=()=>{closeCart();J.step=0;J.sent=false;if(location.hash==='#gift-box')route();else location.hash='gift-box'};
+window.closePage=()=>{location.hash='shop'};
+function route(){const on=location.hash==='#gift-box';const was=document.body.classList.contains('on-page');document.body.classList.toggle('on-page',on);if(on){if(!was){J.sent=false}renderPage();window.scrollTo(0,0)}}
+addEventListener('hashchange',route);
+
+/* ---------- page views ---------- */
+const bigBox=()=>`<div class="bb-wrap"><div class="bb">${obHtml('bob')}<span class="bb-count" id="bb-count">${countOf()} قطع داخل البوكس</span></div></div>`;
+const doneBox=()=>`<div class="bb-wrap"><div class="bb" onclick="this.firstElementChild.classList.toggle('showback')" title="اضغطي لتقلبي البوكس">${obHtml('','shut')}</div></div>`;
+function pickCards(){
+  const list=pickCat==='all'?products:products.filter(p=>p.category===pickCat);
+  return list.map(p=>`<article class="pick"><div class="pick-img"><img src="${esc(p.image)}" alt="${esc(p.name)}" id="pk-${p.id}"></div>${cart[p.id]?`<span class="pick-n">${cart[p.id]}</span>`:''}<b>${esc(p.name)}</b><span class="pp">${money(p.price)}${p.oldPrice?`<del>${money(p.oldPrice)}</del>`:''}</span><button class="pick-add" onclick="pickAdd(${p.id})">＋ ضعيها في البوكس</button></article>`).join('');
+}
+window.pickCatSet=c=>{pickCat=c;document.getElementById('pick-pills').innerHTML=pillsHtml();document.getElementById('pick-track').innerHTML=pickCards();document.getElementById('pick-track').scrollLeft=0};
+const pillsHtml=()=>[['all','الكل'],['fragrance','✨ العطور'],['makeup','💄 المكياج'],['skincare','🧴 العناية'],['accessories','🎀 الإكسسوارات']].map(([k,t])=>`<button class="${pickCat===k?'on':''}" onclick="pickCatSet('${k}')">${t}</button>`).join('');
+function sideHtml(){
+  const its=items();
+  if(!its.length)return `<div class="empty">البوكس لسه فاضي ✨<br>اضغطي "ضعيها في البوكس" على أي قطعة فوق، وشوفيها تطيح داخله.</div>`;
+  return `<h3>داخل البوكس</h3>${its.map(p=>`<div class="item"><img src="${esc(p.image)}" alt=""><div class="item-t"><b>${esc(p.name)}</b><small>${money(p.price)} للقطعة</small></div><div class="item-q"><button onclick="changeQty(${p.id},-1)" aria-label="إنقاص">−</button><span>${cart[p.id]}</span><button onclick="pickAdd(${p.id},true)" aria-label="زيادة">＋</button></div></div>`).join('')}<div class="box-total"><span>المجموع (${countOf()} قطع)</span><span>${money(totalOf())}</span></div>`;
+}
+function renderBoxSide(){
+  const side=document.getElementById('box-side');if(!side)return;side.innerHTML=sideHtml();
+  const c=document.getElementById('bb-count');if(c)c.textContent=`${countOf()} قطع داخل البوكس`;
+  products.forEach(p=>{const card=document.getElementById('pk-'+p.id);if(!card)return;const art=card.closest('.pick');let n=art.querySelector('.pick-n');if(cart[p.id]){if(!n){n=document.createElement('span');n.className='pick-n';art.appendChild(n)}n.textContent=cart[p.id]}else if(n)n.remove()});
+  renderFoot();
+}
+window.pickAdd=(id,fromList)=>{
+  const ob=document.getElementById('bob'),main=document.getElementById('gp-main'),p=products.find(x=>x.id===id);
+  const add=()=>{cart[id]=(cart[id]||0)+1;persist()};
+  if(!ob||reduced()||ob.classList.contains('closing')){add();return}
+  const br=ob.getBoundingClientRect(),off=br.top<60||br.bottom>innerHeight-70;if(off)ob.scrollIntoView({block:'center',behavior:'smooth'});
+  const src=fromList?null:document.getElementById('pk-'+id);
+  setTimeout(()=>{const b=ob.getBoundingClientRect();const r=src?src.getBoundingClientRect():{left:b.left+b.width*.4,top:b.top-b.height*.5,width:80,height:80};
+    holdInside=!cart[id];
+    dropInto(ob,r,p,()=>{const mr=main.getBoundingClientRect(),bb=ob.getBoundingClientRect();holdInside=false;add();gulp(ob);sparks(main,{left:bb.left-mr.left,top:bb.top-mr.top+bb.height*.05,width:bb.width,height:bb.height})})},off?380:0);
+};
+function sparks(host,to){for(let i=0;i<6;i++){const s=document.createElement('span');s.className='spark';s.textContent=['♥','✦','♡'][i%3];s.style.left=(to.left+to.width*(.3+Math.random()*.4))+'px';s.style.top=(to.top+to.height*.2)+'px';s.style.setProperty('--x',((Math.random()-.5)*120)+'px');host.appendChild(s);setTimeout(()=>s.remove(),950)}}
+
+function fromLine(){return J.anon?'من: شخص يحبك 💌':`من: ${esc(J.sName||'اسمك')}`}
+function views(key){
+  const its=items(),gift=J.mode==='gift';
+  if(key==='box')return `${gift?'':`<div class="to-gift"><span>🎁 تبغين ترسلينها هدية لشخص؟ نضيف رسالة على بطاقة، وتقدرين تخفين اسمك.</span><button onclick="giftOn(false);renderPage()">حوّليها لبوكس هدية</button></div>`}<h2 class="gp-h">${gift?'اختاري قطع بوكس السعادة':'قطع طلبك'}</h2><p class="gp-sub">${gift?'اضغطي على أي قطعة وشوفيها <b>تطيح داخل البوكس</b>. كل طلباتنا تتغلّف في بوكس السعادة.':'كل طلباتنا تتغلّف في <b>بوكس السعادة</b>. أضيفي أو عدّلي قطعك.'}</p><div class="pick-pills" id="pick-pills">${pillsHtml()}</div><div class="pick-track" id="pick-track">${pickCards()}</div><div class="stage">${bigBox()}<div class="items" id="box-side">${sideHtml()}</div></div>`;
+  if(key==='msg')return `<div class="msg-wrap"><div><h2 class="gp-h">رسالتك على البطاقة 💌</h2><p class="gp-sub">نكتبها على بطاقة ونحطها داخل البوكس مع القطع.</p><div class="chips">${SUGGEST.map((s,i)=>`<button onclick="jrSuggest(${i})">${esc(s)}</button>`).join('')}</div><label for="f-msg">رسالة الإهداء</label><textarea id="f-msg" data-f="msg" maxlength="250" placeholder="مثال: كل عام وأنتِ بخير يا أحلى صديقة…">${esc(J.msg)}</textarea><div class="count"><span id="msg-n">${J.msg.length}</span>/250</div></div><div class="card-prev"><div class="to">إلى: الشخص الغالي</div><div class="msg ${J.msg?'':'ph'}" id="pv-msg">${esc(J.msg||'رسالتك تظهر هنا…')}</div><div class="from">${fromLine()}</div></div></div>`;
+  if(key==='me')return `<div class="narrow"><h2 class="gp-h">بياناتك</h2><p class="gp-sub">${gift?'بياناتك تصل للمتجر فقط، عشان نتواصل معك ونأكد الطلب.':'وين نوصّل بوكسك؟'}</p><label for="f-sn">اسمك</label><input id="f-sn" data-f="sName" autocomplete="name" value="${esc(J.sName)}" placeholder="الاسم الكامل"><label for="f-sp">رقم جوالك</label><input id="f-sp" data-f="sPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" value="${esc(J.sPhone)}" placeholder="9xxxxxxx">${gift?`<div class="anon ${J.anon?'on':''}" role="switch" tabindex="0" aria-checked="${J.anon}" onclick="jrAnon()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jrAnon()}"><span class="sw"></span><span><b>🙈 إخفاء هويتي عن المستلم</b><small>ما نكتب اسمك على البطاقة ولا نذكره للمستلم. البطاقة تكون موقّعة بـ "من شخص يحبك 💌".</small></span></div><div class="note">حتى مع إخفاء الهوية، اسمك ورقمك يوصلون للمتجر فقط عشان نأكد الطلب معك.</div>`:`<label for="f-sa">المدينة والعنوان</label><textarea id="f-sa" data-f="sAddr" placeholder="المدينة، الحي، وأقرب علامة">${esc(J.sAddr)}</textarea>`}</div>`;
+  if(key==='to')return `<div class="narrow"><h2 class="gp-h">لمن البوكس؟ 📦</h2><p class="gp-sub">نتواصل مع المستلم فقط لترتيب التوصيل.</p><label for="f-rn">اسم المستلم</label><input id="f-rn" data-f="rName" value="${esc(J.rName)}" placeholder="اسم الشخص اللي بيستلم الهدية"><label for="f-rp">رقم جوال المستلم</label><input id="f-rp" data-f="rPhone" type="tel" inputmode="tel" dir="ltr" style="text-align:right" value="${esc(J.rPhone)}" placeholder="9xxxxxxx"><label for="f-ra">عنوان المستلم</label><textarea id="f-ra" data-f="rAddr" placeholder="المدينة، الحي، وأقرب علامة">${esc(J.rAddr)}</textarea><label for="f-no">ملاحظة للتوصيل (اختياري)</label><input id="f-no" data-f="note" value="${esc(J.note)}" placeholder="مثال: التوصيل بعد الساعة 5 مساءً"></div>`;
+  if(key==='ok'){const st=steps(),at=k=>st.indexOf(k);
+    return `<div class="narrow"><h2 class="gp-h">راجعي طلبك</h2><p class="gp-sub">بنفتح واتساب برسالة جاهزة للمتجر فيها كل التفاصيل.</p><div class="sum-sec"><h4>🎁 البوكس <button onclick="jrGo(${at('box')})">تعديل</button></h4>${its.map(p=>`<div class="sum-row"><span>${esc(p.name)} × ${cart[p.id]}</span><span>${money(p.price*cart[p.id])}</span></div>`).join('')}<div class="sum-row" style="font-weight:800;color:#c2306d;border-top:1px solid #f6dbe6;margin-top:6px;padding-top:8px"><span>المجموع</span><span>${money(totalOf())}</span></div></div>${gift?`<div class="sum-sec"><h4>💌 الرسالة <button onclick="jrGo(${at('msg')})">تعديل</button></h4><p>${esc(J.msg)}</p><p style="margin-top:6px;color:#b2577b">${fromLine()}</p></div>`:''}<div class="sum-sec"><h4>👤 بياناتك <button onclick="jrGo(${at('me')})">تعديل</button></h4><p>${esc(J.sName)} · <span dir="ltr">${esc(J.sPhone)}</span>${gift?'':'\n'+esc(J.sAddr)}</p>${gift&&J.anon?'<span class="tag">🙈 هويتك مخفية عن المستلم</span>':''}</div>${gift?`<div class="sum-sec"><h4>📦 المستلم <button onclick="jrGo(${at('to')})">تعديل</button></h4><p>${esc(J.rName)} · <span dir="ltr">${esc(J.rPhone)}</span>\n${esc(J.rAddr)}${J.note?'\n📝 '+esc(J.note):''}</p></div>`:''}</div>`;}
+}
+function waText(){
+  const gift=J.mode==='gift',its=items();
+  const L=[`مرحباً Dee Cosmetic! 💖`,gift?`🎁 طلب بوكس سعادة (هدية)`:`🛍️ طلب جديد (بوكس السعادة)`,``,`*المنتجات:*`,...its.map(p=>`• ${p.name} × ${cart[p.id]} — ${money(p.price*cart[p.id])}`),`*المجموع: ${money(totalOf())}*`,``];
+  if(gift)L.push(`💌 *رسالة البطاقة:*`,J.msg,J.anon?`التوقيع: من شخص يحبك 💌`:`التوقيع: من ${J.sName}`,``);
+  L.push(`👤 *المرسل:* ${J.sName}`,`📱 رقم المرسل: ${J.sPhone}`);
+  if(gift){if(J.anon)L.push(`🙈 *إخفاء هوية المرسل: نعم* — الرجاء عدم ذكر اسم المرسل أو رقمه للمستلم`);L.push(``,`📦 *المستلم:* ${J.rName}`,`📱 رقم المستلم: ${J.rPhone}`,`📍 العنوان: ${J.rAddr}`);if(J.note)L.push(`📝 ملاحظة: ${J.note}`)}
+  else L.push(`📍 العنوان: ${J.sAddr}`);
+  return L.join('\n');
+}
+function check(key){
+  const need=(f,ok)=>{if(!ok){const el=document.querySelector(`[data-f="${f}"]`);if(el){el.classList.add('bad');el.focus()}return false}return true};
+  if(key==='box'&&!countOf()){toast('ضعي قطعة واحدة على الأقل في البوكس 🎀');return false}
+  if(key==='msg'&&!need('msg',J.msg.trim().length>=2)){toast('اكتبي رسالة قصيرة للبطاقة 💌');return false}
+  if(key==='me'&&(!need('sName',J.sName.trim().length>=2)||!need('sPhone',digits(J.sPhone).length>=8)||(J.mode==='self'&&!need('sAddr',J.sAddr.trim().length>=4)))){toast('كمّلي بياناتك بشكل صحيح 💌');return false}
+  if(key==='to'&&(!need('rName',J.rName.trim().length>=2)||!need('rPhone',digits(J.rPhone).length>=8)||!need('rAddr',J.rAddr.trim().length>=4))){toast('كمّلي بيانات المستلم 📦');return false}
+  return true;
+}
+window.jrNext=()=>{const st=steps(),key=st[J.step];if(!check(key))return;
+  const ob=document.getElementById('bob');
+  if(key==='box'&&ob&&!reduced()){if(ob.classList.contains('closing'))return;ob.scrollIntoView({block:'center',behavior:'smooth'});
+    document.getElementById('bb-count').textContent='نسكّر البوكس… 🎀';document.querySelectorAll('#gp-foot button,.pick-add,.item-q button').forEach(b=>b.disabled=true);
+    setTimeout(()=>ob.classList.add('closing'),350);setTimeout(()=>{J.step=Math.min(st.length-1,J.step+1);renderPage();scrollTo(0,0)},3500);return}
+  J.step=Math.min(st.length-1,J.step+1);renderPage();scrollTo(0,0)};
+window.jrPrev=()=>{J.step=Math.max(0,J.step-1);renderPage();scrollTo(0,0)};
+window.jrGo=i=>{J.step=i;renderPage();scrollTo(0,0)};
+window.jrSuggest=i=>{J.msg=SUGGEST[i];saveJ();renderPage();const t=document.querySelector('[data-f="msg"]');if(t)t.focus()};
+window.jrAnon=()=>{J.anon=!J.anon;saveJ();renderPage()};
+window.jrSent=()=>{J.sent=true;setTimeout(()=>{renderPage();scrollTo(0,0)},400)};
+window.jrReset=()=>{cart={};persist();Object.assign(J,{msg:'',rName:'',rPhone:'',rAddr:'',note:'',anon:false,step:0,sent:false});saveJ();closePage();toast('جاهزين لبوكس جديد ✨')};
+function renderFoot(){
+  const st=steps(),key=st[J.step],foot=document.getElementById('gp-foot');
+  const wa=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText())}`;
+  if(J.sent){foot.innerHTML=`<a class="jr-wa" href="${wa}" target="_blank" rel="noopener">فتح واتساب مرة ثانية ↗</a><button class="jr-back" onclick="jrReset()">بوكس جديد</button>`;return}
+  const back=J.step>0?`<button class="jr-back" onclick="jrPrev()">رجوع</button>`:`<div class="gp-total">المجموع<b>${money(totalOf())}</b></div>`;
+  foot.innerHTML=key==='ok'?back+`<a class="jr-wa" href="${wa}" target="_blank" rel="noopener" onclick="jrSent()">إرسال الطلب عبر واتساب ↗</a>`:back+`<button class="jr-next" onclick="jrNext()">التالي: ${LABELS[st[J.step+1]]} ←</button>`;
+}
+window.renderPage=function(){
+  const st=steps();if(J.step>=st.length)J.step=st.length-1;
+  document.getElementById('gp-title').textContent=J.mode==='gift'?'تجهيز بوكس السعادة 🎁':'إتمام طلبك 🛍️';
+  document.getElementById('gp-steps').innerHTML=st.map((k,i)=>`<li class="${i<J.step?'done':i===J.step?'now':''}">${LABELS[k]}</li>`).join('');
+  const main=document.getElementById('gp-main');
+  main.innerHTML=J.sent?`<div class="done-v">${doneBox()}<h2>بوكسك جاهز للانطلاق! 💖</h2><p>أرسلي الرسالة في واتساب عشان نأكد الطلب ونجهّز البوكس.<br>إذا ما انفتح واتساب، اضغطي الزر الأخضر مرة ثانية.</p></div>`:views(st[J.step]);
+  renderFoot();renderInside();
+};
+document.getElementById('gp-main').addEventListener('input',e=>{
+  const f=e.target.dataset.f;if(!f)return;J[f]=e.target.value;e.target.classList.remove('bad');saveJ();
+  if(f==='msg'){document.getElementById('msg-n').textContent=J.msg.length;const m=document.getElementById('pv-msg');m.textContent=J.msg||'رسالتك تظهر هنا…';m.classList.toggle('ph',!J.msg)}
+  if(steps()[J.step]==='ok')renderFoot();
+});
+document.getElementById('gbox').insertAdjacentHTML('afterbegin',obHtml('gob'));syncGift();updBox();renderInside();route();setTimeout(()=>products.forEach(p=>cutout(p)),600);
+}
 </script>
 </body></html>
 
